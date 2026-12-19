@@ -17,7 +17,7 @@ resource "azurerm_network_security_group" "app" {
     protocol                   = "Tcp"
     source_port_range          = "*"
     destination_port_range     = "22"
-    source_address_prefix      = "*"
+    source_address_prefix      = "10.0.0.0/8"
     destination_address_prefix = "*"
   }
 }
@@ -29,7 +29,7 @@ resource "azurerm_storage_account" "app" {
   location                        = azurerm_resource_group.app.location
   account_tier                    = "Standard"
   account_replication_type        = "LRS"
-  allow_nested_items_to_be_public = true
+  allow_nested_items_to_be_public = false
   public_network_access_enabled   = true
 }
 
