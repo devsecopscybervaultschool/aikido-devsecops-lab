@@ -1,0 +1,35 @@
+name: Container scan
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  image-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t aikido-lab-app:ci .
+
+      - name: Aikido image scan (PR gate, new issues only)
+        if: github.event_name == 'pull_request'
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aikidosecurity/local-scanner image-scan aikido-lab-app:ci \
+            --apikey ${{ secrets.AIKIDO_API_KEY }} \
+            --fail-on high \
+            --gating-mode pr \
+            --base-commit-id ${{ github.event.pull_request.base.sha }} \
+            --head-commit-id ${{ github.event.pull_request.head.sha }}
+
+      - name: Aikido image scan (release gate, whole image)
+        if: github.event_name == 'push'
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aikidosecurity/local-scanner image-scan aikido-lab-app:ci \
+            --apikey ${{ secrets.AIKIDO_API_KEY }} \
+            --fail-on high
