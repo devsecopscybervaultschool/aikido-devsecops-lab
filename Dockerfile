@@ -1,8 +1,9 @@
-# LAB FLAW: Node 16 is end of life; Debian buster has many unpatched CVEs; runs as root
-FROM node:16-buster
+FROM node:22-bookworm-slim
+ENV NODE_ENV=production
 WORKDIR /app
 COPY package*.json ./
-RUN npm install
-COPY . .
+RUN npm ci --omit=dev
+COPY --chown=node:node . .
+USER node
 EXPOSE 3000
 CMD ["node", "app.js"]
