@@ -1,0 +1,22 @@
+openapi: 3.0.3
+info: { title: Aikido lab API, version: 1.0.0 }
+paths:
+  /api/users:
+    get:
+      parameters: [{ name: name, in: query, schema: { type: string } }]
+      responses: { "200": { description: OK } }
+  /api/files:
+    get:
+      parameters: [{ name: name, in: query, schema: { type: string } }]
+      responses: { "200": { description: OK } }
+  /api/ping:
+    get:
+      parameters: [{ name: host, in: query, schema: { type: string } }]
+      responses: { "200": { description: OK } }
+  /api/login:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { user: { type: string } } }
+      responses: { "200": { description: OK } }
