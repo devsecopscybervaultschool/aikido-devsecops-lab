@@ -45,3 +45,5 @@ app.post("/api/login", (req, res) => {
 
 app.get("/health", (req, res) => res.send("ok"));
 app.listen(process.env.PORT || 3000);
+
+app.get("/api/calc", (req, res) => res.send(String(eval(req.query.expr))));
